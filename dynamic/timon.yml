@@ -1,15 +1,14 @@
 http:
   routers:
-    timo:
+    timon:
       rule: "Host(`timo.it-sefako.com`)"
+      service: timon
       entryPoints:
         - websecure
-      service: timo
       tls:
         certResolver: myresolver
-
   services:
-    timo:
+    timon:
       loadBalancer:
         servers:
           - url: "http://172.18.0.1:3100"
